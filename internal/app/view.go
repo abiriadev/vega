@@ -29,13 +29,13 @@ const (
 
 // Mount is the whole player as one widget. folders, if there are any, are
 // shown instead of the kept ones; prefs is the settings file, or "" to keep
-// nothing.
-func Mount(eng *ggau.Engine, open player.Open, prefs string, folders []string, setup func(*Model)) ggui.Widget {
+// nothing. setup, if not nil, sees the model before it starts.
+func Mount(eng *ggau.Engine, open player.Open, prefs string, folders []string, setup func(ggui.Build, *Model)) ggui.Widget {
 	return ggui.Component(func(b ggui.Build) ggui.Widget {
 		m := NewModel(b.Port(), eng, open, prefs)
 		b.OnCleanup(m.Close)
 		if setup != nil {
-			setup(m)
+			setup(b, m)
 		}
 		h := ggui.CurrentHost()
 		act := func(chord string, fn ggui.Action) {

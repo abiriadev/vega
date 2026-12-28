@@ -5,6 +5,7 @@ go 1.27.0
 require (
 	github.com/dhowden/tag v0.0.0-20240417053706-3d75831295e8
 	github.com/ggstaxx/ggau v0.2.0
+	github.com/godbus/dbus/v5 v5.2.4
 	github.com/ironpark/ggfx v0.18.0
 	github.com/ironpark/ggui v0.38.1
 	github.com/ironpark/ggui/icons/lucide v0.0.0-20261228055010-858034dae4ae

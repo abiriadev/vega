@@ -64,6 +64,8 @@
             ggui.packages.${pkgs.stdenv.hostPlatform.system}.default
             # The tests make their music files with it.
             ffmpeg-headless
+            # The MPRIS test starts a bus of its own.
+            dbus
           ];
 
           env.CGO_ENABLED = 0;

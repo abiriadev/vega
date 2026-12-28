@@ -69,6 +69,7 @@ type Player struct {
 	gen     int // grows whenever another output is made
 	out     *ggau.Player
 	seq     *sequence
+	began   int64 // where in seq the track heard begins, as last seen
 	loading bool
 	from    time.Duration // where to start the track being loaded, or the one not yet loaded
 
@@ -263,6 +264,7 @@ func (p *Player) install(gen int, o *opened, from time.Duration, failure error) 
 		return
 	}
 	p.at, p.loading, p.err = o.at, false, failure
+	p.began = 0
 	p.seq = newSequence(o,
 		func(at int) *opened { return p.follow(gen, at) },
 		func(at int, err error) { p.broke(gen, err) },
@@ -366,7 +368,10 @@ func (p *Player) sync() time.Duration {
 	at, start, _ := p.seq.at(p.seq.form.Frames(pos))
 	if p.at != at {
 		p.at, p.err = at, nil
+	} else if start != p.began {
+		p.seeks++ // a repeated track is back at its start
 	}
+	p.began = start
 	return max(pos-p.seq.form.Duration(start), 0)
 }
 

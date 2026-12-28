@@ -39,7 +39,7 @@ func start(t *testing.T, prefs string, folders ...string) *harness {
 	h := &harness{t: t, w: ggautest.NewWorld(), prefs: prefs}
 	eng := h.w.Engine(ggau.Config{})
 	h.p = ggui.ProbeBuilder(func() ggui.Widget {
-		return ggui.Provide(ggui.ReducedMotionKey, true, Mount(eng, decode.Open, prefs, folders, func(m *Model) { h.m = m }))
+		return ggui.Provide(ggui.ReducedMotionKey, true, Mount(eng, decode.Open, prefs, folders, func(_ ggui.Build, m *Model) { h.m = m }))
 	}, windowSize)
 	t.Cleanup(func() {
 		h.p.Close()

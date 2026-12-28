@@ -13,6 +13,7 @@ No network, no account, no cgo: one binary that reads a folder and plays it.
 - **Your folder**: MP3, FLAC, Ogg Vorbis and WAV files with their tags and covers, and search.
 - **No gaps** between tracks of one sample rate, which an album has.
 - Shuffle, repeat, seeking, volume, and a choice of the output device.
+- **Media keys**, `playerctl`, status bars and lock screens, through MPRIS.
 - **Remembers** the folder, the volume, the track and where in it you were.
 
 What comes next is in [docs/plan.md](docs/plan.md).
@@ -34,6 +35,14 @@ ggui dev           # rebuilt and restarted as you edit
 | Ctrl+Left, Ctrl+Right | previous or next track |
 | Up, Down, Enter | choose a track and play it |
 | Ctrl+O, Ctrl+R | choose the folder, read it again |
+
+On Hyprland, bind the media keys to `playerctl`:
+
+```
+bindl = , XF86AudioPlay, exec, playerctl play-pause
+bindl = , XF86AudioNext, exec, playerctl next
+bindl = , XF86AudioPrev, exec, playerctl previous
+```
 
 ## Tests
 

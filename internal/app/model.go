@@ -141,6 +141,9 @@ func (m *Model) Start(u ggui.UI, folders []string) {
 	m.Rescan(u)
 }
 
+// Player is what plays, for others that control it.
+func (m *Model) Player() *player.Player { return m.player }
+
 // Close stops the music and keeps the settings.
 func (m *Model) Close() {
 	m.stop()

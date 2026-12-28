@@ -26,3 +26,13 @@ player needs and ggau lacks is written down below and sent upstream.
 | `internal/app` | the window |
 
 ## Findings
+
+What a player needs of ggau, and how it went:
+
+- **Playing tracks without a gap** works in the application, with a source
+  that goes on to the next file. Two players in turn leave about 0.1 s. A
+  track of another sample rate still needs a player of its own, as ggau's
+  resampler is internal.
+- **Seeking in FLAC** decoded the whole file the first time: 10 s for half
+  an hour of music. Sent upstream:
+  [ggau#1](https://github.com/ggstaxx/ggau/pull/1).
