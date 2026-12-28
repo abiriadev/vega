@@ -312,15 +312,18 @@ func (m *Model) Rescan(u ggui.UI) {
 	}()
 }
 
-// resume puts the track of the last run in the player, unless there is one.
+// resume puts the track of the last run in the player, or the first one, so
+// that a media key has something to play. It leaves a player with a track be.
 func (m *Model) resume(tracks []library.Track) {
-	if m.player.Status().Loaded || m.prefs.Track == "" {
+	if m.player.Status().Loaded || len(tracks) == 0 {
 		return
 	}
 	i := slices.IndexFunc(tracks, func(t library.Track) bool { return t.Path == m.prefs.Track })
-	if i >= 0 {
-		m.player.Restore(tracks, i, m.prefs.Position)
+	if i < 0 {
+		m.player.Restore(tracks, 0, 0)
+		return
 	}
+	m.player.Restore(tracks, i, m.prefs.Position)
 }
 
 // PlayTrack plays the shown tracks from one on.
@@ -347,20 +350,8 @@ func (m *Model) Select(u ggui.UI, by int) {
 	m.showRow(path)
 }
 
-// Toggle plays or pauses. With nothing in the player it starts with the
-// selected track, or the first.
-func (m *Model) Toggle(u ggui.UI) {
-	if m.player.Status().Loaded {
-		m.player.Toggle()
-		return
-	}
-	shown := u.Peek(m.Shown)
-	if len(shown) == 0 {
-		return
-	}
-	i := slices.IndexFunc(shown, func(t library.Track) bool { return t.Path == u.Peek(m.Selected) })
-	m.player.Play(shown, max(i, 0))
-}
+// Toggle plays or pauses.
+func (m *Model) Toggle(ggui.UI) { m.player.Toggle() }
 
 // Next goes to the next track.
 func (m *Model) Next(ggui.UI) { m.player.Next() }

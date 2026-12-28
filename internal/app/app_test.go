@@ -170,7 +170,7 @@ func TestChooseFolderAndComeBack(t *testing.T) {
 
 func TestSeekSlider(t *testing.T) {
 	h := start(t, "", music(t, "first"))
-	h.wait("tracks", func() bool { return len(h.p.Read(h.m.Tracks)) == 1 })
+	h.wait("a track to play", func() bool { return h.status().Loaded })
 	h.p.Key("space")
 	h.wait("playing", func() bool { return h.status().Playing })
 	h.p.Frame()
@@ -191,7 +191,7 @@ func TestTroubleIsShown(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := start(t, "", dir)
-	h.wait("tracks", func() bool { return len(h.p.Read(h.m.Tracks)) == 1 })
+	h.wait("a track to play", func() bool { return h.status().Loaded })
 	h.p.Key("space")
 	h.wait("error", func() bool { return h.status().Err != nil })
 	h.p.Frame()
@@ -221,7 +221,7 @@ func TestLooks(t *testing.T) {
 			"-metadata", "album="+tr[2], "-metadata", "track="+string(rune('1'+i)), filepath.Join(dir, string(rune('a'+i))+".flac"))
 	}
 	h := start(t, "", dir)
-	h.wait("tracks", func() bool { return len(h.p.Read(h.m.Tracks)) == 5 })
+	h.wait("a track to play", func() bool { return h.status().Loaded })
 	h.p.Key("space")
 	h.wait("cover", func() bool { return h.status().Playing && h.p.Read(h.m.Cover) != nil })
 	h.w.Advance(2 * time.Second)
