@@ -1,0 +1,26 @@
+# ggui build's output (build.output in ggui.toml).
+/build/
+
+# What go build leaves in the directory.
+/vega
+/vega.exe
+
+# The resources ggui build --target windows links in, written for the
+# build and removed after it, unless the build is killed.
+ggui_windows_*.syso
+
+# Local Go workspace, for developing against a ggui checkout beside this one.
+/go.work
+/go.work.sum
+
+# Nix: what `nix build` links to, and direnv's cache of the flake's shell.
+/result
+/.direnv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Quick Notes
+/notes

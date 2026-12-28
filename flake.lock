@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "ggui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798292118,
+        "narHash": "sha256-fUP1Ij21d38NHUNVN93P3SvouCeJQQh6reNrkzfOfeo=",
+        "owner": "ironpark",
+        "repo": "ggui",
+        "rev": "79ce7b9454cd68a5b548944ef50450f8c5ba9764",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ironpark",
+        "repo": "ggui",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798117420,
+        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "ggui": "ggui",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
