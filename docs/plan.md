@@ -36,3 +36,13 @@ What a player needs of ggau, and how it went:
 - **Seeking in FLAC** decoded the whole file the first time: 10 s for half
   an hour of music. Sent upstream:
   [ggau#1](https://github.com/ggstaxx/ggau/pull/1).
+- **MP3** came with the encoder's silence at both ends, a gap in every album,
+  and began with up to 70 ms of noise after a seek. Sent upstream:
+  [ggau#2](https://github.com/ggstaxx/ggau/pull/2).
+- **Opus and AAC** have no reader in ggau, so those files are not listed.
+- **On a desktop** (Hyprland, PipeWire, x86-64) the window is a native Wayland
+  one, a recording of the output has no gap between two FLAC tracks, and
+  `playerctl` can play, pause, seek and change tracks. Playing takes about 3%
+  of a core and 107 MB of memory.
+
+vega uses ggau v0.2.0, without the two fixes until they are released.
